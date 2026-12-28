@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a1d" />
+  <title>SKYWARD // Combat Air Patrol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="scanlines"></div>
+    <div id="hud" class="hud hidden">
+      <header class="topbar">
+        <div class="brand-mark"><span class="brand-icon">✳</span><div><b>SKYWARD</b><small>COMBAT AIR PATROL</small></div></div>
+        <div class="mission-readout"><span class="live-dot"></span><div><small>OPERATION</small><b id="mission-label">IRON HORIZON</b></div><i></i><div><small>SECTOR</small><b>07 · NORTH RIDGE</b></div></div>
+        <div class="top-actions"><div class="status-pill"><span class="live-dot"></span> LIVE ENGAGEMENT</div><button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+      </header>
+      <section class="left-stack">
+        <div class="objective-card"><div class="card-kicker"><span>MISSION OBJECTIVE</span><span id="objective-state" class="objective-state">ACTIVE</span></div><div class="objective-title" id="objective-title">ELIMINATE HOSTILES</div><div class="objective-sub" id="objective-sub">Clear enemy units from the valley.</div><div class="obj-progress"><span id="objective-progress"></span></div></div>
+        <div class="radar-card"><div class="radar-head"><span>TACTICAL RADAR</span><span>RNG 4.0 KM</span></div><div class="radar"><div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-cross"></div><div id="radar-dots"></div><div class="radar-player"></div><div class="radar-sweep"></div></div><div class="radar-legend"><span><i class="legend-dot hostile"></i> HOSTILE</span><span><i class="legend-dot friendly"></i> ALLIED</span><span><i class="legend-dot objective"></i> OBJECTIVE</span></div></div>
+      </section>
+      <div class="center-readout"><div class="altitude"><small>ALT</small><b id="altitude">0000</b><i>FT</i></div><div class="heading"><span>HDG</span><b id="heading">000</b>°</div><div class="speed"><b id="speed">000</b><span>KT</span></div></div>
+      <div class="reticle"><span class="reticle-top"></span><span class="reticle-right"></span><span class="reticle-bottom"></span><span class="reticle-left"></span><i class="reticle-center"></i><span class="lock-ring"></span><b id="lock-label">NO TARGET</b></div>
+      <div class="target-panel"><div class="target-label"><span class="target-diamond">◇</span><div><small id="target-type">SEARCHING</small><b id="target-name">—</b></div></div><div class="target-health"><span id="target-health-fill"></span></div><div class="target-distance"><span>RANGE</span><b id="target-distance">—</b></div></div>
+      <div class="bottom-left"><div class="health-wrap"><div class="health-label"><span>HULL INTEGRITY</span><b id="health-value">100%</b></div><div class="health-track"><span id="health-fill"></span></div></div><div class="weapon-strip"><div class="weapon active"><span class="weapon-glyph">⌁</span><div><small>GUN</small><b id="ammo-gun">∞</b></div><kbd>SPACE</kbd></div><div class="weapon"><span class="weapon-glyph missile-glyph">➤</span><div><small>FOX-2 MISSILE</small><b id="ammo-missile">06</b></div><kbd>F</kbd></div></div></div>
+      <div class="radio-toast" id="radio-toast"><span class="radio-icon">◉</span><div><small>AWACS // VANGUARD</small><b id="radio-message">You're cleared hot, Viper. Good hunting.</b></div></div>
+      <div class="controls-hint" id="controls-hint"><span>WASD</span> FLIGHT <i>·</i> <span>SHIFT / CTRL</span> THROTTLE <i>·</i> <span>SPACE</span> GUN <i>·</i> <span>F</span> MISSILE</div>
+      <div id="touch-controls" class="touch-controls"><div class="stick-zone" id="move-stick"><div class="stick-base"><div class="stick-knob"></div></div><small>FLIGHT</small></div><div class="touch-actions"><button id="touch-gun" class="touch-weapon"><span>⌁</span><small>GUN</small></button><button id="touch-missile" class="touch-weapon missile-button"><span>➤</span><small>MISSILE</small></button><div class="throttle-pad"><button id="throttle-up">＋</button><small>THR</small><button id="throttle-down">−</button></div></div></div>
+      <button id="restart-btn" class="restart-btn"><span>↻</span> REDEPLOY</button>
+      <div id="pause-overlay" class="pause-overlay hidden"><div class="pause-box"><span class="eyebrow">FLIGHT PAUSED</span><h2>TAKE A BREATHER.</h2><button id="resume-btn" class="primary-btn">RESUME MISSION <span>→</span></button><button id="menu-btn" class="text-btn">RETURN TO HANGAR</button></div></div>
+    </div>
+    <section id="menu" class="menu-screen">
+      <div class="menu-top"><div class="brand-mark"><span class="brand-icon">✳</span><div><b>SKYWARD</b><small>COMBAT AIR PATROL</small></div></div><div class="menu-top-right"><span class="build-tag">FIELD BUILD 0.9.4</span><span class="menu-dot"></span><span>ALL SYSTEMS NOMINAL</span></div></div>
+      <div class="menu-content"><div class="menu-copy"><div class="eyebrow"><span class="eyebrow-line"></span> FRONTIER DEFENSE FORCE <span class="eyebrow-line"></span></div><h1>OWN THE<br><em>SKIES.</em></h1><p class="hero-desc">The valley is contested. Take the controls, defend the line, and bring every hostile down.</p><div class="service-record"><span class="record-star">✦</span><div><small>YOUR CALLSIGN</small><b>VIPER <span>// 01</span></b></div><i></i><div><small>DEPLOYMENT</small><b>OPERATION <span>IRON HORIZON</span></b></div></div></div>
+        <div class="loadout-panel"><div class="panel-heading"><div><span class="eyebrow">01 / SELECT YOUR PLATFORM</span><h2>CHOOSE LOADOUT</h2></div><span class="panel-index">01—03</span></div><div class="vehicle-options">
+          <button class="vehicle-card selected" data-vehicle="fighter"><span class="vehicle-number">01</span><span class="vehicle-icon">✈</span><span class="vehicle-name">FIGHTER JET</span><span class="vehicle-role">AIR SUPERIORITY</span><span class="vehicle-stat"><i><b style="width:92%"></b></i><small>AGILITY</small></span><span class="vehicle-stat"><i><b style="width:78%"></b></i><small>FIREPOWER</small></span><span class="selected-check">✓</span></button>
+          <button class="vehicle-card" data-vehicle="heli"><span class="vehicle-number">02</span><span class="vehicle-icon heli-icon">◈</span><span class="vehicle-name">ATTACK HELI</span><span class="vehicle-role">LOW-ALT STRIKE</span><span class="vehicle-stat"><i><b style="width:68%"></b></i><small>AGILITY</small></span><span class="vehicle-stat"><i><b style="width:86%"></b></i><small>FIREPOWER</small></span><span class="selected-check">✓</span></button>
+          <button class="vehicle-card" data-vehicle="tank"><span class="vehicle-number">03</span><span class="vehicle-icon tank-icon">▰</span><span class="vehicle-name">BATTLE TANK</span><span class="vehicle-role">ARMORED ASSAULT</span><span class="vehicle-stat"><i><b style="width:42%"></b></i><small>AGILITY</small></span><span class="vehicle-stat"><i><b style="width:96%"></b></i><small>FIREPOWER</small></span><span class="selected-check">✓</span></button>
+        </div><div class="mode-heading"><div><span class="eyebrow">02 / SELECT MISSION TYPE</span><h2>RULES OF ENGAGEMENT</h2></div></div><div class="mode-options"><button class="mode-card selected" data-mode="tdm"><span class="mode-icon">⌖</span><span><b>TEAM DEATHMATCH</b><small>Control the valley. Outscore the enemy.</small></span><span class="mode-check">✓</span></button><button class="mode-card" data-mode="defense"><span class="mode-icon shield-icon">⬡</span><span><b>OBJECTIVE DEFENSE</b><small>Protect — or destroy — the AC-130.</small></span><span class="mode-check">✓</span></button></div><button id="deploy-btn" class="deploy-btn"><span class="deploy-icon">↗</span><span><small>READY FOR DEPLOYMENT</small><b>ENTER THE FIGHT</b></span><span class="deploy-arrow">→</span></button><div class="menu-foot"><span>◉ &nbsp; MULTIPLAYER SIMULATION</span><span>TAKEOFF READY &nbsp; <b>●</b></span></div></div></div>
+      <div class="menu-bottom"><span>© FRONTIER DEFENSE FORCE</span><span>ONE VALLEY. TWO SIDES. NO WAY OUT.</span><span>V 0.9.4 &nbsp; · &nbsp; CLASSIFIED</span></div>
+    </section>
+    <div class="corner-coordinate">37° 14′ N &nbsp; 116° 49′ W</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
